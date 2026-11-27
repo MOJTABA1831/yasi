@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ناز کشیدن 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f3;--card:#fff;--ink:#4a1d2b;--pink:#ff4d79;--soft:#ffd6e0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1219;--card:#3a1b25;--ink:#ffe3ea;--pink:#ff6b8f;--soft:#5a2b3a;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;display:flex;justify-content:center;padding:env(safe-area-inset-top,0) 14px env(safe-area-inset-bottom,0)}
+.wrap{width:100%;max-width:440px;padding:24px 0}
+.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 8px 30px rgba(255,77,121,.18);text-align:center;display:none;animation:in .4s}
+.card.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.15rem;margin:.2em 0}
+p{line-height:1.9}
+.big{font-size:3.2rem}
+input[type=text]{width:100%;font:inherit;font-size:1.6rem;text-align:center;padding:12px;border-radius:16px;border:2px solid var(--soft);background:var(--bg);color:var(--ink);margin:12px 0}
+input[type=range]{width:100%;accent-color:var(--pink);margin:12px 0}
+button{font:inherit;font-weight:700;font-size:1.1rem;background:var(--pink);color:#fff;border:0;border-radius:16px;padding:12px 28px;cursor:pointer}
+button.sm{padding:6px 16px;font-size:1rem;background:var(--soft);color:var(--ink)}
+.pct{font-size:3rem;font-weight:900;color:var(--pink);direction:ltr}
+.fine{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.err{color:var(--pink);min-height:1.6em}
+.row{text-align:right;margin:14px 0}
+.row .top{display:flex;justify-content:space-between;font-weight:700}
+.bar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fab,var(--pink));border-radius:8px;transition:width 1s}
+.final{margin-top:18px;padding:14px;border-radius:16px;background:var(--soft);font-weight:900}
+.last{font-size:1.25rem;font-weight:900;color:var(--pink);margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:190px;overflow-y:auto;margin-top:10px;padding:8px;background:var(--bg);border-radius:14px}
+.chips span{font-size:.8rem;background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:2px 8px}
+.chips span b{color:var(--pink);font-weight:700;margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="card on" id="s1">
+  <div class="big">😤</div>
+  <h1>قهری؟</h1>
+  <p>اگه قهر هستید، عدد <b>۳</b> رو وارد کنید</p>
+  <input type="text" id="n" inputmode="numeric" autocomplete="off" placeholder="؟">
+  <div class="err" id="e1"></div>
+  <button id="b1">ادامه</button>
+</section>
+
+<section class="card" id="s2">
+  <div class="big">💔</div>
+  <h1>دقیقاً چقدر قهری؟</h1>
+  <div class="pct"><span id="pv">50.0</span>٪</div>
+  <input type="range" id="r" min="0.1" max="100" step="0.1" value="50">
+  <div class="fine">
+    <button class="sm" id="m1">−۰٫۱</button>
+    <button class="sm" id="p1">+۰٫۱</button>
+    <button class="sm" id="m5">−۱</button>
+    <button class="sm" id="p5">+۱</button>
+  </div>
+  <button id="b2">ناز بکشم؟ 🥺</button>
+</section>
+
+<section class="card" id="s3">
+  <div class="big">🥰</div>
+  <h1>بیا ناز کنم!</h1>
+  <p id="sub"></p>
+  <div id="list"></div>
+  <h2 style="display:none">🔧 وسیله‌هایی که رفتن تو مجی 🚪</h2>
+  <div class="last" id="last"></div>
+  <div class="final" id="fin"></div>
+  <br><button id="b3">از اول 🔁</button>
+</section>
+
+</div>
+<script>
+var fa="۰۱۲۳۴۵۶۷۸۹";
+function F(x){return String(x).replace(/\d/g,function(d){return fa[d]}).replace(".","٫")}
+function show(id){document.querySelectorAll(".card").forEach(function(c){c.classList.remove("on")});document.getElementById(id).classList.add("on")}
+document.getElementById("b1").onclick=function(){
+  var v=document.getElementById("n").value.trim().replace(/[۰-۹]/g,function(d){return fa.indexOf(d)});
+  if(v==="3"){document.getElementById("e1").textContent="";show("s2")}
+  else{document.getElementById("e1").textContent="پس قهر نیستی! بیا بغلم 💕"}
+};
+var r=document.getElementById("r");
+function upd(){document.getElementById("pv").textContent=(+r.value).toFixed(1)}
+function bump(d){r.value=Math.min(100,Math.max(0.1,Math.round((+r.value+d)*10)/10));upd()}
+r.oninput=upd;
+document.getElementById("m1").onclick=function(){bump(-0.1)};
+document.getElementById("p1").onclick=function(){bump(0.1)};
+document.getElementById("m5").onclick=function(){bump(-1)};
+document.getElementById("p5").onclick=function(){bump(1)};
+
+var fill=["قاشق","جوراب","کلید","فرش","کتری","گلدون","چراغ","بالش","سطل","چتر","دمپایی","قوری","آینه","کتاب","جارو"];
+var mile={5:"پیچ‌گوشتی 🪛",12:"اچار 🔧",20:"توپ ⚽",28:"در 🚪",35:"دیوار 🧱",42:"صندلی 🪑",49:"میز",56:"کمد 🗄️",63:"یخچال",70:"تلویزیون 📺",77:"ماشین لباسشویی",85:"چکش 🔨"};
+function itemName(i){
+  if(i>=95)return "کسی که قهره مجی رو میکنه";
+  if(mile[i])return mile[i];
+  if(i>85)return "بادمجون 🍆";
+  return fill[(i*7)%fill.length];
+}
+document.getElementById("b2").onclick=function(){
+  var p=Math.round(+r.value*10)/10;
+  var n=Math.max(1,Math.round(p));
+  var items=[
+    ["بوس 😘",(p/10).toFixed(2),"از ۱۰",p/100],
+    ["ماچ 💋",(p*0.25).toFixed(1),"تا",p/100],
+    ["بغل 🤗",(p*0.2).toFixed(1),"دقیقه",p/100],
+    ["لب 👄",(p*0.5).toFixed(1),"بار",p/100],
+    ["تف 🤭💦",(p/3).toFixed(1),"بار",p/100],
+    ["کردن مجی تا حد مرگ 💀",(p*0.5).toFixed(1),"ساعت",p/100]
+  ];
+  document.getElementById("sub").textContent="قهرت "+F(p.toFixed(1))+"٪ بود، پس این قدر ناز می‌کشم:";
+  var h="";
+  items.forEach(function(it){
+    h+='<div class="row"><div class="top"><span>'+it[0]+'</span><span>'+F(it[1])+" "+it[2]+'</span></div><div class="bar"><i data-w="'+(it[3]*100)+'"></i></div></div>';
+  });
+  document.getElementById("list").innerHTML=h;
+  var c="";
+  document.getElementById("last").textContent=n>=95?"کسی که قهره مجی رو میکنه":itemName(n)+" رفت تو مجی 😂";
+  var msg=p<=10?"یه بوس کوچولو از ۱۰، کافیه 😘":p<40?"کردن مجی ملایم 🧸":p<85?"کردن مجی جدی، "+itemName(n)+" هم رفت توش 💞":n<95?"بادمجون هم رفت تو مجی 🍆 آتیش بس!":"کسی که قهره مجی رو میکنه";
+  document.getElementById("fin").textContent=msg;
+  show("s3");
+  setTimeout(function(){document.querySelectorAll(".bar i").forEach(function(b){b.style.width=Math.min(100,b.dataset.w)+"%"})},100);
+};
+document.getElementById("b3").onclick=function(){document.getElementById("n").value="";show("s1")};
+upd();
+</script>
+</body>
+</html>
